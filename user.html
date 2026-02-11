@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36BFFA',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .blog-card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .nav-link-active {
+                @apply text-primary border-b-2 border-primary;
+            }
+        }
+    </style>
+    <style>
+        .home-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #1890ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .home-btn:hover {
+            background-color: #40a9ff;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold text-primary flex items-center">
+                <i class="fa fa-pencil-square-o mr-2"></i>
+                <span>文心博客</span>
+            </a>
+
+            <!-- 桌面端导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html#home" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="index.html#blog" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="index.html#categories" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">分类</a>
+                <a href="index.html#about" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">关于我</a>
+            </div>
+
+            <!-- 登录/用户信息 -->
+            <div class="hidden md:flex items-center relative" id="userInfo">
+                <!-- 登录状态会通过JavaScript动态更新 -->
+                <a href="login/index.html" class="py-2 font-medium text-primary hover:underline">登录</a>
+            </div>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </nav>
+
+        <!-- 登录状态检查脚本 -->
+        <script>
+        // 检查用户登录状态并更新导航栏
+        function checkLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+            const username = sessionStorage.getItem('username');
+            const userInfoElement = document.getElementById('userInfo');
+            
+            if (isLoggedIn && username) {
+                // 用户已登录，显示用户名
+                userInfoElement.innerHTML = `
+                    <a href="user.html" class="py-2 font-medium text-primary hover:underline flex items-center">
+                        <i class="fa fa-user-circle mr-2"></i>
+                        <span>${username}</span>
+                    </a>
+                `;
+            } else {
+                // 用户未登录，显示登录链接
+                userInfoElement.innerHTML = `
+                    <a href="login/index.html" class="py-2 font-medium text-primary hover:underline">登录</a>
+                `;
+            }
+        }
+        
+        // 页面加载时检查登录状态
+        window.onload = function() {
+            checkLoginStatus();
+        };
+        </script>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="index.html#home" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">首页</a>
+                <a href="index.html#blog" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">博客</a>
+                <a href="index.html#categories" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">分类</a>
+                <a href="index.html#about" class="py-2 font-medium text-gray-600 hover:text-primary transition-colors">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 个人中心内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-md p-8">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-8">个人中心</h1>
+            
+            <!-- 用户信息卡片 -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700 flex items-center">
+                    <i class="fa fa-user-circle mr-2 text-primary"></i>
+                    用户信息
+                </h2>
+                <div class="space-y-4" id="userDetails">
+                    <!-- 用户信息会通过JavaScript动态填充 -->
+                    <p class="text-gray-600">加载中...</p>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button id="logoutBtn" class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors flex items-center justify-center">
+                    <i class="fa fa-sign-out mr-2"></i>
+                    退出登录
+                </button>
+                <a href="index.html" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center">
+                    <i class="fa fa-home mr-2"></i>
+                    返回首页
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2026 文心博客. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 首页按钮 -->
+    <a href="index.html" class="home-btn">首页</a>
+
+    <!-- 个人中心脚本 -->
+    <script>
+    // 检查用户是否登录，未登录则跳转到登录页面
+    function checkAuth() {
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+        
+        if (!isLoggedIn) {
+            // 用户未登录，跳转到登录页面
+            alert('请先登录后再访问个人中心');
+            window.location.href = 'login/index.html';
+            return false;
+        }
+        return true;
+    }
+    
+    // 显示用户信息
+    function showUserInfo() {
+        const username = sessionStorage.getItem('username');
+        const account = sessionStorage.getItem('account');
+        const userDetailsElement = document.getElementById('userDetails');
+        
+        if (username && account) {
+            userDetailsElement.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">用户名：</span>
+                    <span class="font-medium">${username}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">账号：</span>
+                    <span class="font-medium">${account}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">登录状态：</span>
+                    <span class="font-medium text-green-500">已登录</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">存储方式：</span>
+                    <span class="font-medium">sessionStorage (临时)</span>
+                </div>
+            `;
+        } else {
+            userDetailsElement.innerHTML = `
+                <p class="text-gray-600">无法获取用户信息</p>
+            `;
+        }
+    }
+    
+    // 退出登录功能
+    function logout() {
+        // 清除sessionStorage中的登录信息
+        sessionStorage.removeItem('isLoggedIn');
+        sessionStorage.removeItem('username');
+        sessionStorage.removeItem('account');
+        
+        alert('退出登录成功！');
+        // 跳转到登录页面
+        window.location.href = 'login/index.html';
+    }
+    
+    // 页面加载时执行
+    window.onload = function() {
+        // 首先检查认证状态
+        if (checkAuth()) {
+            // 认证通过，显示用户信息
+            showUserInfo();
+            // 更新导航栏
+            checkLoginStatus();
+        }
+        
+        // 绑定退出登录按钮事件
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+    };
+    </script>
+</body>
+</html>
